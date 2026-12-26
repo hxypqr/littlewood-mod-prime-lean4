@@ -1,0 +1,60 @@
+Littlewood's problem modulo a prime, Appendix A
+Local verification on 2026-12-26
+Lean 4.32.1
+Mathlib 520045ab14e26149ee970e2e617ca04b09bde5d6
+
+The project was built using local package overrides for the pinned dependency
+checkouts. Audit and Replay were run directly with the resulting Lean search
+path. The audit counts module entries. Replay deduplicates declaration names.
+
+Build
+✔ [8655/8682] Built Littlewood.FourierRank (15s)
+✔ [8656/8682] Built Littlewood.GramSample (16s)
+✔ [8657/8682] Built Littlewood.Basic (16s)
+✔ [8658/8682] Built Littlewood.IntegralKernel (16s)
+✔ [8659/8682] Built Littlewood.Numbers (17s)
+✔ [8660/8682] Built Littlewood.GramCore (17s)
+✔ [8661/8682] Built Littlewood.SampleDef (15s)
+✔ [8662/8682] Built Littlewood.Predict (16s)
+✔ [8663/8682] Built Littlewood.Fourier (17s)
+✔ [8664/8682] Built Littlewood.Ensemble (17s)
+✔ [8665/8682] Built Littlewood.IntegralSum (17s)
+✔ [8666/8682] Built Littlewood.GramUpper (19s)
+✔ [8667/8682] Built Littlewood.RankBase (17s)
+✔ [8668/8682] Built Littlewood.SampleLayers (17s)
+✔ [8669/8682] Built Littlewood.Sparse (16s)
+✔ [8670/8682] Built Littlewood.ModalDistance (16s)
+✔ [8671/8682] Built Littlewood.Const (16s)
+✔ [8672/8682] Built Littlewood.Integral (15s)
+✔ [8673/8682] Built Littlewood.Gram (14s)
+✔ [8674/8682] Built Littlewood.Sampling (15s)
+✔ [8675/8682] Built Littlewood.Compare (17s)
+✔ [8676/8682] Built Littlewood.Bridge (14s)
+✔ [8677/8682] Built Littlewood.Translate (14s)
+✔ [8678/8682] Built Littlewood.TwoSamples (14s)
+✔ [8679/8682] Built Littlewood.Rank (12s)
+✔ [8680/8682] Built Littlewood.Main (12s)
+✔ [8681/8682] Built Littlewood (13s)
+Build completed successfully (8682 jobs).
+
+Statement and axiom audit
+Littlewood.theorem_A1_exp {p : ℕ} [Fact (Nat.Prime p)] (f : ZMod p → ℤ) :
+  Real.log (1 + ↑(sInf (Set.range fun c => #{x | ↑(f x) ≠ c}))) / 70 ≤
+    ∑ r ∈ univ.erase 0, ‖(↑p)⁻¹ * ∑ x, Complex.exp (-2 * ↑Real.pi * Complex.I * ↑x.val * ↑r.val / ↑p) * ↑(f x)‖
+Littlewood.theorem_A1_sharp {p : ℕ} [Fact (Nat.Prime p)] (f : ZMod p → ℤ) (hm : 1 ≤ Littlewood.modalDistance f) :
+  max (1 / 2) (Real.log 5 / (16 * Real.pi) * Real.log (↑(Littlewood.modalDistance f) / 3) - 1 / 2) ≤
+    Littlewood.fourierMass f
+Littlewood.indicator_A1_exp {p : ℕ} [Fact (Nat.Prime p)] (A : Finset (ZMod p)) :
+  Real.log (1 + ↑(min (#A) (p - #A))) / 70 ≤
+    1 / ↑p * ∑ r, ‖∑ x ∈ A, Complex.exp (2 * ↑Real.pi * Complex.I * ↑x.val * ↑r.val / ↑p)‖
+'Littlewood.lemma_A2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.theorem_A1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.theorem_A1_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.theorem_A1_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Littlewood.indicator_A1_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 27 modules and 359 declarations, including 293 theorem declarations (generated declarations included).
+All axiom dependencies belong to [propext, Classical.choice, Quot.sound].
+
+Kernel replay
+Replaying 356 logical declarations from 27 modules, excluding 0 generated helpers.
+Kernel replay into mathlib succeeded, including Littlewood.theorem_A1_exp.
